@@ -1,0 +1,23 @@
+{
+  "name": "lan-messenger",
+  "version": "1.0.0",
+  "description": "Local-network real-time text chat web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "chat",
+    "lan",
+    "websocket",
+    "express",
+    "realtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}

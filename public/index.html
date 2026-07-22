@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAN Messenger - Local WiFi Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Main Application Wrapper -->
+  <div id="app" class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="logo-icon">📡</div>
+        <div class="brand-text">
+          <h1>LAN Messenger</h1>
+          <span class="subtext">WiFi Network Chat</span>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div id="connection-badge" class="connection-badge status-disconnected">
+          <span class="status-dot"></span>
+          <span id="connection-text">Connecting...</span>
+        </div>
+        <button id="sidebar-toggle" class="btn-icon mobile-only" title="Toggle User List" aria-label="Toggle Online Users">
+          👥 <span id="mobile-user-count" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="chat-layout">
+      
+      <!-- Online Users Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h2>Online Users (<span id="user-count">0</span>)</h2>
+        </div>
+        <div id="user-list" class="user-list">
+          <!-- Dynamically populated with online users -->
+        </div>
+        <div class="sidebar-footer">
+          <span class="lan-info">🔒 In-memory &amp; local-only</span>
+        </div>
+      </aside>
+
+      <!-- Chat Area -->
+      <main class="chat-main">
+        <!-- Messages Viewport -->
+        <div id="messages-container" class="messages-container">
+          <div class="welcome-banner">
+            <div class="banner-icon">💬</div>
+            <h3>Welcome to LAN Messenger</h3>
+            <p>Connect with anyone on your local WiFi network. No internet or account required.</p>
+          </div>
+          <!-- Messages inserted dynamically -->
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="typing-indicator" class="typing-indicator hidden">
+          <span class="typing-dots">
+            <span>.</span><span>.</span><span>.</span>
+          </span>
+          <span id="typing-text">Someone is typing...</span>
+        </div>
+
+        <!-- Message Input Bar -->
+        <div class="input-container">
+          <form id="message-form" class="message-form">
+            <input 
+              type="text" 
+              id="message-input" 
+              placeholder="Type a message..." 
+              autocomplete="off"
+              maxlength="2000"
+              disabled
+            />
+            <button type="submit" id="send-btn" class="btn-send" disabled>
+              <span>Send</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Display Name Entry Modal -->
+  <div id="join-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-icon">👋</div>
+        <h2>Join LAN Messenger</h2>
+        <p>Choose a display name so others on WiFi can recognize you.</p>
+      </div>
+
+      <form id="join-form" class="modal-form">
+        <div class="form-group">
+          <label for="username-input">Your Display Name</label>
+          <input 
+            type="text" 
+            id="username-input" 
+            placeholder="e.g. Alex, Sam, Room 402" 
+            maxlength="25" 
+            required 
+            autofocus
+          />
+        </div>
+        <button type="submit" class="btn-primary">Join Room</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
